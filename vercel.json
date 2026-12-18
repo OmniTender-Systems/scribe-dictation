@@ -1,11 +1,10 @@
 {
   "buildCommand": "",
-  "outputDirectory": "landing",
   "devCommand": "",
   "installCommand": "",
   "framework": null,
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/$1" }
+    { "source": "/(.*)", "destination": "/landing/$1" }
   ]
 }
