@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Vercel Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Plausible Analytics (privacy-friendly, no cookies) -->
+<script defer data-domain="scribe-dictation.vercel.app" src="https://plausible.io/js/script.js"></script>
 <style>
   :root {
     --bg: #0b0d13;
@@ -539,6 +543,23 @@
     </div>
   </header>
 
+  <!-- Email Capture / Waitlist -->
+  <section id="waitlist" style="padding: 48px 0; background: linear-gradient(180deg, rgba(96, 165, 250, 0.05) 0%, transparent 100%); border-bottom: 1px solid var(--border);">
+    <div class="wrap">
+      <div style="max-width: 560px; margin: 0 auto; text-align: center;">
+        <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 10px;">Want macOS or Linux? Early access updates.</h3>
+        <p style="color: var(--muted); font-size: 15px; margin-bottom: 20px;">Windows Basic is live. macOS &amp; Linux builds are in beta. Join 500+ developers getting first access.</p>
+        <form id="waitlist-form" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <input type="email" id="waitlist-email" name="email" placeholder="your@email.com" required
+            style="flex: 1; min-width: 240px; max-width: 320px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: 15px; outline: none;">
+          <button type="submit" class="btn btn-primary" style="padding: 14px 28px;">Notify Me</button>
+        </form>
+        <p id="waitlist-message" style="margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px;"></p>
+        <p style="margin-top: 12px; font-size: 12px; color: var(--muted);">No spam. Unsubscribe anytime. <a href="/privacy.html" style="color: var(--accent);">Privacy</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Features Grid -->
   <section id="features">
     <div class="wrap">
@@ -786,11 +807,38 @@
       <div>
         <a href="#features">Features</a> ·
         <a href="#tools">Free Tools</a> ·
-        <a href="https://github.com/subtiliorars-sys/scribe-dictation" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="mailto:subtilior.ars@gmail.com">Support</a>
+        <a href="https://github.com/OmniTender-Systems/scribe-dictation" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:subtilior.ars@gmail.com">Support</a> ·
+        <a href="#powered-by">Powered by badge</a>
       </div>
     </div>
   </footer>
+
+  <!-- Powered by Badge / Embed -->
+  <section id="powered-by" style="padding: 48px 0; border-top: 1px solid var(--border); background: var(--panel);">
+    <div class="wrap" style="text-align: center; max-width: 700px;">
+      <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Powered by Privacy Scribe</h3>
+      <p style="color: var(--muted); margin-bottom: 24px; font-size: 15px;">Using Privacy Scribe in your workflow? Add a badge to your README, site, or profile.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+          <img src="https://img.shields.io/badge/Powered%20by-Privacy%20Scribe-34d399?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNWwtNS01IDEuNDEtMS40MUwxMiAxNC4xN2w3LjU5LTcuNTkgMS40MSAxLjQxbC05IDl6Ii8+PC9zdmc+" alt="Powered by Privacy Scribe">
+        </div>
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+          <img src="https://img.shields.io/badge/Made%20with-Privacy%20Scribe-60a5fa?style=for-the-badge" alt="Made with Privacy Scribe">
+        </div>
+      </div>
+      <details style="text-align: left; max-width: 560px; margin: 0 auto;">
+        <summary style="cursor: pointer; color: var(--accent); font-weight: 600;">Copy embed code (Markdown)</summary>
+        <pre style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 12px; overflow-x: auto; font-size: 13px;"><code>[![Powered by Privacy Scribe](https://img.shields.io/badge/Powered%20by-Privacy%20Scribe-34d399?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNWwtNS01IDEuNDEtMS40MUwxMiAxNC4xN2w3LjU5LTcuNTkgMS40MSAxLjQxbC05IDl6Ii8+PC9zdmc+)](https://github.com/OmniTender-Systems/scribe-dictation)</code></pre>
+      </details>
+      <details style="text-align: left; max-width: 560px; margin: 16px auto 0;">
+        <summary style="cursor: pointer; color: var(--accent); font-weight: 600;">Copy embed code (HTML)</summary>
+        <pre style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 12px; overflow-x: auto; font-size: 13px;"><code>&lt;a href="https://github.com/OmniTender-Systems/scribe-dictation"&gt;
+  &lt;img src="https://img.shields.io/badge/Powered%20by-Privacy%20Scribe-34d399?style=for-the-badge" alt="Powered by Privacy Scribe"&gt;
+&lt;/a&gt;</code></pre>
+      </details>
+    </div>
+  </section>
 
   <!-- Interactive JavaScript Logic -->
   <script>
@@ -1053,6 +1101,49 @@
           `For full local GPU-accelerated Whisper batch file transcription and subtitle generation (.srt/.vtt), download Privacy Scribe Desktop.`;
       }
     }
+
+    // 6. Waitlist / Email Capture
+    document.getElementById('waitlist-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('waitlist-email').value.trim();
+      const msg = document.getElementById('waitlist-message');
+      const btn = e.target.querySelector('button[type="submit"]');
+
+      if (!email || !email.includes('@')) {
+        msg.textContent = 'Please enter a valid email.';
+        msg.style.color = 'var(--red)';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Subscribing...';
+
+      try {
+        // Using Formspree or similar endpoint - replace with your actual endpoint
+        const res = await fetch('https://formspree.io/f/your-form-id', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, source: 'landing-page', timestamp: new Date().toISOString() })
+        });
+
+        if (res.ok) {
+          msg.textContent = '✓ You\'re on the list! We\'ll email you when macOS/Linux beta opens.';
+          msg.style.color = 'var(--green)';
+          document.getElementById('waitlist-email').value = '';
+          // Track conversion
+          if (window.plausible) plausible('waitlist_signup', { props: { email_domain: email.split('@')[1] } });
+          if (window.va) window.va('track', 'waitlist_signup', { email_domain: email.split('@')[1] });
+        } else {
+          throw new Error('Signup failed');
+        }
+      } catch (err) {
+        msg.textContent = 'Something went wrong. Try emailing subtilior.ars@gmail.com directly.';
+        msg.style.color = 'var(--red)';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Notify Me';
+      }
+    });
   </script>
 </body>
 </html>
