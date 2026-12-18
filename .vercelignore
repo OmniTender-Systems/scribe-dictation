@@ -1,0 +1,31 @@
+# Ignore Python desktop app files
+*.py
+*.spec
+*.lock
+uv.lock
+__pycache__/
+.pytest_cache/
+.scribe_dictation/
+scribe_dictation/
+resources/
+scripts/
+installer.iss
+bootstrap*.py
+build*.py
+_clear_activation.py
+CHANGELOG.md
+CLAUDE*.md
+CONTRIBUTING.md
+HANDOFF.md
+LAUNCH_KIT.md
+README.md
+START_HERE.md
+ASSISTANT_ROLLOUT_GUIDE.md
+.githooks/
+.github/
+.python-version
+.pre-commit-config.yaml
+.gitignore
+.env.local
+
+# Keep only landing/ for deployment
