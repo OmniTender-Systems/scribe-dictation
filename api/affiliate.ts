@@ -1,4 +1,4 @@
-import { kv } from '@vercel/kv';
+import { createClient } from '@vercel/kv';
 
 const UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -62,7 +62,25 @@ export default async function handler(request: Request): Promise<Response> {
   const headers = request.headers;
   const ipHash = await hashIp(getClientIp(headers));
 
+  let kvClient: any = null;
+
+  function getKv(): any {
+    if (kvClient) return kvClient;
+    if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) return null;
+    try {
+      kvClient = createClient({
+        url: process.env.KV_REST_API_URL,
+        token: process.env.KV_REST_API_TOKEN,
+      });
+      return kvClient;
+    } catch {
+      return null;
+    }
+  }
+
   async function recordEventSafely(eventType: string, data: Record<string, any>): Promise<void> {
+    const kv = getKv();
+    if (!kv) return;
     try {
       await recordEvent(kv, eventType, data);
     } catch (error: any) {
@@ -117,7 +135,11 @@ export default async function handler(request: Request): Promise<Response> {
 
     // Aggregate from KV
         try {
-          const keys = await kv.keys('affiliate:events:*');
+              const kv = getKv();
+              if (!kv) {
+                return Response.json({ error: 'Analytics storage is not configured' }, { status: 503, headers: corsHeaders });
+              }
+              const keys = await kv.keys('affiliate:events:*');
           let landings = 0, conversions = 0;
           const bySource: Record<string, number> = {};
           const convBySource: Record<string, number> = {};
