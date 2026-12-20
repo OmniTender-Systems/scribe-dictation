@@ -34,6 +34,21 @@ test('root copies stay in sync with the canonical handlers', () => {
   }
 });
 
+test('affiliate subpath routes exist and re-export the handler', () => {
+  for (const name of ['landing', 'conversion', 'stats']) {
+    assert.ok(existsSync(join(root, 'landing/api/affiliate', `${name}.ts`)), `missing landing/api/affiliate/${name}.ts`);
+    assert.ok(
+      readFileSync(join(root, 'landing/api/affiliate', `${name}.ts`), 'utf8').includes("from '../affiliate'"),
+      `landing/api/affiliate/${name}.ts must re-export the handler`
+    );
+    assert.ok(existsSync(join(root, 'api/affiliate', `${name}.ts`)), `missing api/affiliate/${name}.ts`);
+    assert.ok(
+      readFileSync(join(root, 'api/affiliate', `${name}.ts`), 'utf8').includes("from '../../landing/api/affiliate'"),
+      `api/affiliate/${name}.ts must re-export the canonical handler`
+    );
+  }
+});
+
 test('checkout return pages exist', () => {
   for (const name of ['stripe-success.html', 'stripe-cancel.html']) {
     assert.ok(existsSync(join(root, 'landing', name)), `missing landing/${name}`);
