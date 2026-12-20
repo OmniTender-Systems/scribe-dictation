@@ -56,7 +56,7 @@ export default async function handler(request: Request): Promise<Response> {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
 
-  const url = new URL(request.url);
+  const url = new URL(request.url, 'https://scribe-dictation.local');
   const path = url.pathname;
   const query = Object.fromEntries(url.searchParams);
   const headers = request.headers;
