@@ -21,7 +21,7 @@ const corsHeaders = {
   'Content-Type': 'application/json',
 };
 
-export default async function handler(request: Request): Promise<Response> {
+export async function handler(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
@@ -77,5 +77,9 @@ export default async function handler(request: Request): Promise<Response> {
       return Response.json({ error: error.message }, { status: 500, headers: corsHeaders });
     }
     return Response.json({ error: 'Server error' }, { status: 500, headers: corsHeaders });
-  }
-}
+      }
+    }
+
+    export default handler;
+    export const GET = handler;
+    export const POST = handler;
