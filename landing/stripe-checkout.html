@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Scribe — Stripe Checkout (Backup)</title>
+  <meta name="description" content="Backup Stripe checkout for Privacy Scribe Windows Basic Lifetime.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --panel: #131722;
+      --panel-2: #1c2233;
+      --border: #283147;
+      --text: #f0f3fa;
+      --muted: #9aa5be;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --green: #34d399;
+      --green-glow: rgba(52, 211, 153, 0.2);
+      --radius: 14px;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+    .container { max-width: 480px; width: 100%; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--amber); background: rgba(251, 191, 36, 0.1); border: 1px solid var(--amber); border-radius: 999px; padding: 6px 16px; margin-bottom: 24px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 16px; }
+    .price { font-size: 48px; font-weight: 800; color: var(--accent); margin: 16px 0; }
+    .price span { font-size: 16px; font-weight: 500; color: var(--muted); }
+    .features { list-style: none; margin: 32px 0; text-align: left; }
+    .features li { padding: 10px 0; display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; }
+    .features li::before { content: "✓"; font-weight: 800; color: var(--green); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; border-radius: var(--radius); font-weight: 700; font-size: 16px; cursor: pointer; border: none; transition: all 0.2s; width: 100%; }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 4px 20px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-2px); background: #818cf8; }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); margin-top: 12px; }
+    .btn-secondary:hover { background: var(--panel-2); }
+    .note { font-size: 13px; color: var(--muted); margin-top: 20px; }
+    .note a { color: var(--accent); }
+    .loading { display: none; }
+    .loading.show { display: inline-flex; }
+    .spinner { width: 18px; height: 18px; border: 2px solid transparent; border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .powered { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">⚡ Backup Payment — Stripe</div>
+    <h1>Privacy Scribe<br><span style="font-size: 0.6em; font-weight: 500; color: var(--muted);">Windows Basic Lifetime</span></h1>
+    <div class="price">$29<span> USD</span></div>
+    <p style="color: var(--muted); margin-bottom: 24px;">One-time purchase. No subscriptions. License key delivered instantly.</p>
+
+    <ul class="features">
+      <li>100% Offline Whisper AI (local faster-whisper)</li>
+      <li>Global Push-to-Talk (Ctrl+Win) + Auto-paste</li>
+      <li>VoiceCapsule HUD + Mechanical audio feedback</li>
+      <li>Configurable history buffer (1 to unlimited)</li>
+      <li>Optional OpenAI cloud API fallback</li>
+      <li>Zero telemetry, zero cloud audio storage</li>
+      <li>Lifetime updates included</li>
+    </ul>
+
+    <button id="checkout-btn" class="btn btn-primary">
+      <span class="btn-text">Pay $29 with Stripe</span>
+      <span class="loading"><span class="spinner"></span> Redirecting...</span>
+    </button>
+
+    <button id="gumroad-btn" class="btn btn-secondary" onclick="window.location.href='https://omnitender.gumroad.com/l/private-scribe?wanted=true'">
+      Prefer Gumroad →
+    </button>
+
+    <p class="note">Stripe checkout powered by <a href="https://stripe.com" target="_blank" rel="noopener">Stripe</a>. License key emailed instantly. 30-day money-back guarantee.</p>
+
+    <div class="powered">
+      <a href="https://scribe-dictation.vercel.app" style="color: var(--accent);">← Back to main site</a> ·
+      <a href="https://github.com/OmniTender-Systems/scribe-dictation" target="_blank" rel="noopener" style="color: var(--accent);">GitHub</a> ·
+      <a href="mailto:subtilior.ars@gmail.com" style="color: var(--accent);">Support</a>
+    </div>
+  </div>
+
+  <script>
+    // Stripe Checkout Session creation
+    document.getElementById('checkout-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('checkout-btn');
+      const btnText = btn.querySelector('.btn-text');
+      const loading = btn.querySelector('.loading');
+
+      btn.disabled = true;
+      btnText.style.display = 'none';
+      loading.classList.add('show');
+
+      try {
+        // Replace with your actual Stripe Checkout Session endpoint
+        // This should be a serverless function that creates a Stripe Checkout Session
+        const response = await fetch('/api/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product: 'privacy-scribe-windows-basic',
+            price_usd: 2900,
+            success_url: window.location.origin + '/stripe-success.html?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url: window.location.origin + '/stripe-cancel.html'
+          })
+        });
+
+        if (!response.ok) throw new Error('Failed to create checkout session');
+
+        const { url } = await response.json();
+        window.location.href = url;
+      } catch (err) {
+        console.error(err);
+        btnText.textContent = 'Error — try Gumroad instead';
+        btnText.style.display = 'inline';
+        loading.classList.remove('show');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

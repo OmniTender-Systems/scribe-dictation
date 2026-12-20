@@ -1,0 +1,6 @@
+{
+  "buildCommand": "",
+  "outputDirectory": "landing",
+  "installCommand": "npm install",
+  "framework": null
+}

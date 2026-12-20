@@ -1,0 +1,12 @@
+{
+  "name": "scribe-landing-api",
+  "private": true,
+  "dependencies": {
+    "@vercel/kv": "^2.0.0",
+    "stripe": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  }
+}
