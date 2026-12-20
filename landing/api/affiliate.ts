@@ -44,7 +44,7 @@ async function recordEvent(kv: any, eventType: string, data: Record<string, any>
   await kv.ltrim(key, 0, 9999); // Keep last 10k events per day
 }
 
-export default async function handler(request: Request): Promise<Response> {
+export async function handler(request: Request): Promise<Response> {
   const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -178,3 +178,6 @@ export default async function handler(request: Request): Promise<Response> {
 
       return Response.json({ error: 'Not found' }, { status: 404, headers: corsHeaders });
 }
+
+export const GET = handler;
+export const POST = handler;
