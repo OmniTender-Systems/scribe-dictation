@@ -1,4 +1,4 @@
-import { createClient } from '@vercel/kv';
+import { kv } from '@vercel/kv';
 
 const UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -62,13 +62,14 @@ export default async function handler(request: Request): Promise<Response> {
   const headers = request.headers;
   const ipHash = await hashIp(getClientIp(headers));
 
-  // Initialize KV client (requires Vercel KV to be connected)
-  let kv;
-  try {
-    kv = createClient();
-  } catch {
-    // Fallback: return success without persistence if KV not configured
-    return Response.json({ tracked: true, event_id: crypto.randomUUID().slice(0, 12) }, { headers: corsHeaders });
+  async function recordEventSafely(eventType: string, data: Record<string, any>): Promise<void> {
+    try {
+      await recordEvent(kv, eventType, data);
+    } catch (error: any) {
+      // KV is optional: tracking still succeeds, events are just not persisted
+      // until a Vercel KV integration is connected (see issue #55).
+      console.error('affiliate persistence unavailable:', error?.message || error);
+    }
   }
 
   // Track landing page view
@@ -77,7 +78,7 @@ export default async function handler(request: Request): Promise<Response> {
     const body = request.method === 'POST' ? await request.json().catch(() => ({})) : {};
     const mergedUtm = { ...utm, ...(body.utm || {}) };
 
-    await recordEvent(kv, 'landing', {
+    await recordEventSafely('landing', {
       ip_hash: ipHash,
       utm: mergedUtm,
       referrer: headers.get('referer') || '',
@@ -93,7 +94,7 @@ export default async function handler(request: Request): Promise<Response> {
     const body = await request.json().catch(() => ({}));
     const utm = { ...query, ...(body.utm || {}) };
 
-    await recordEvent(kv, 'conversion', {
+    await recordEventSafely('conversion', {
       ip_hash: ipHash,
       utm,
       product: body.product || 'privacy-scribe-windows-basic',
@@ -115,37 +116,42 @@ export default async function handler(request: Request): Promise<Response> {
     }
 
     // Aggregate from KV
-    const keys = await kv.keys('affiliate:events:*');
-    let landings = 0, conversions = 0;
-    const bySource: Record<string, number> = {};
-    const convBySource: Record<string, number> = {};
-
-    for (const key of keys.slice(-30)) { // Last 30 days
-      const events = await kv.lrange(key, 0, -1);
-      for (const eventStr of events) {
         try {
-          const event = JSON.parse(eventStr);
-          if (event.event_type === 'landing') {
-            landings++;
-            const src = event.utm?.utm_source || 'direct';
-            bySource[src] = (bySource[src] || 0) + 1;
-          } else if (event.event_type === 'conversion') {
-            conversions++;
-            const src = event.utm?.utm_source || 'direct';
-            convBySource[src] = (convBySource[src] || 0) + 1;
+          const keys = await kv.keys('affiliate:events:*');
+          let landings = 0, conversions = 0;
+          const bySource: Record<string, number> = {};
+          const convBySource: Record<string, number> = {};
+
+          for (const key of keys.slice(-30)) { // Last 30 days
+            const events = await kv.lrange(key, 0, -1);
+            for (const eventStr of events) {
+              try {
+                const event = JSON.parse(eventStr);
+                if (event.event_type === 'landing') {
+                  landings++;
+                  const src = event.utm?.utm_source || 'direct';
+                  bySource[src] = (bySource[src] || 0) + 1;
+                } else if (event.event_type === 'conversion') {
+                  conversions++;
+                  const src = event.utm?.utm_source || 'direct';
+                  convBySource[src] = (convBySource[src] || 0) + 1;
+                }
+              } catch {}
+            }
           }
-        } catch {}
+
+          return Response.json({
+            total_landings: landings,
+            total_conversions: conversions,
+            conversion_rate: Math.round((conversions / Math.max(landings, 1)) * 10000) / 100,
+            by_source: bySource,
+            conversions_by_source: convBySource,
+          }, { headers: corsHeaders });
+        } catch (error: any) {
+          console.error('affiliate stats unavailable:', error?.message || error);
+          return Response.json({ error: 'Analytics storage is not configured' }, { status: 503, headers: corsHeaders });
+        }
       }
-    }
 
-    return Response.json({
-      total_landings: landings,
-      total_conversions: conversions,
-      conversion_rate: Math.round((conversions / Math.max(landings, 1)) * 10000) / 100,
-      by_source: bySource,
-      conversions_by_source: convBySource,
-    }, { headers: corsHeaders });
-  }
-
-  return Response.json({ error: 'Not found' }, { status: 404, headers: corsHeaders });
+      return Response.json({ error: 'Not found' }, { status: 404, headers: corsHeaders });
 }

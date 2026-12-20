@@ -14,3 +14,8 @@ data/
 *.log
 .claude/
 .worktrees/
+
+# Dependencies and local Vercel state
+node_modules/
+.vercel/
+.env*.local

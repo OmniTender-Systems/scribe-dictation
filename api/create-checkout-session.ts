@@ -1,9 +1,5 @@
 import Stripe from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-06-20',
-});
-
 const PRODUCTS = {
   'privacy-scribe-windows-basic': {
     name: 'Privacy Scribe — Windows Basic Lifetime',
@@ -35,8 +31,13 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   try {
-    const body = await request.json();
-    const productKey = body.product || 'privacy-scribe-windows-basic';
+      const apiKey = process.env.STRIPE_SECRET_KEY;
+      if (!apiKey) {
+        return Response.json({ error: 'Checkout is not configured' }, { status: 503, headers: corsHeaders });
+      }
+      const stripe = new Stripe(apiKey, { apiVersion: '2024-06-20' });
+      const body = await request.json();
+      const productKey = body.product || 'privacy-scribe-windows-basic';
     const successUrl = body.success_url || 'https://scribe-dictation.vercel.app/stripe-success.html';
     const cancelUrl = body.cancel_url || 'https://scribe-dictation.vercel.app/stripe-cancel.html';
 

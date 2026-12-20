@@ -1,7 +1,10 @@
 {
   "name": "scribe-checkout-api",
-  "private": true,
-  "dependencies": {
+    "private": true,
+    "scripts": {
+      "test": "node --test tests/routing.test.mjs"
+    },
+    "dependencies": {
     "@vercel/kv": "^2.0.0",
     "stripe": "^16.0.0"
   },
