@@ -77,9 +77,8 @@ export async function handler(request: Request): Promise<Response> {
       return Response.json({ error: error.message }, { status: 500, headers: corsHeaders });
     }
     return Response.json({ error: 'Server error' }, { status: 500, headers: corsHeaders });
-      }
-    }
+  }
+}
 
-    export default handler;
-    export const GET = handler;
-    export const POST = handler;
+export const GET = handler;
+export const POST = handler;
